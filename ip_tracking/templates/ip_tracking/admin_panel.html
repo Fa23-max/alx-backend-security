@@ -1,0 +1,29 @@
+{% extends 'ip_tracking/base.html' %}
+
+{% block title %}Admin Panel - IP Tracking Security{% endblock %}
+
+{% block content %}
+<h2>Admin Panel</h2>
+
+<div style="background-color: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 4px; margin: 20px 0;">
+    <strong>⚠️ Restricted Access:</strong> This page is limited to 2 requests per minute per IP address.
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+    <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px;">
+        <h3>🔧 System Management</h3>
+        <ul>
+            <li><a href="/admin/ip_tracking/requestlog/">Request Logs</a></li>
+            <li><a href="/admin/ip_tracking/blockedip/">Blocked IPs</a></li>
+            <li><a href="/admin/ip_tracking/suspiciousip/">Suspicious IPs</a></li>
+            <li><a href="/admin/ip_tracking/ipgeolocationcache/">Geolocation Cache</a></li>
+        </ul>
+    </div>
+    
+    <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px;">
+        <h3>📊 Quick Stats</h3>
+        <p>Access detailed analytics and reports through the admin interface.</p>
+        <a href="/admin/" class="btn">Full Admin Interface</a>
+    </div>
+</div>
+{% endblock %}

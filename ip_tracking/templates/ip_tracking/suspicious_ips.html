@@ -1,0 +1,49 @@
+{% extends 'ip_tracking/base.html' %}
+
+{% block title %}Suspicious IPs - IP Tracking Security{% endblock %}
+
+{% block content %}
+<h2>Suspicious IP Addresses</h2>
+
+<div style="overflow-x: auto;">
+    <table>
+        <thead>
+            <tr>
+                <th>IP Address</th>
+                <th>Reason</th>
+                <th>Request Count</th>
+                <th>Details</th>
+                <th>Flagged At</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for suspicious_ip in suspicious_ips %}
+            <tr>
+                <td>{{ suspicious_ip.ip_address }}</td>
+                <td>{{ suspicious_ip.get_reason_display }}</td>
+                <td>{{ suspicious_ip.request_count }}</td>
+                <td>{{ suspicious_ip.details|truncatechars:50 }}</td>
+                <td>{{ suspicious_ip.flagged_at|date:"Y-m-d H:i:s" }}</td>
+                <td>
+                    {% if suspicious_ip.is_resolved %}
+                        <span style="color: green;">Resolved</span>
+                    {% else %}
+                        <span style="color: red;">Unresolved</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No suspicious IPs found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 20px;">
+    <p><strong>Note:</strong> Use the admin panel to manage and resolve suspicious IP addresses.</p>
+    <a href="/admin/ip_tracking/suspiciousip/" class="btn">Manage in Admin</a>
+</div>
+{% endblock %}
